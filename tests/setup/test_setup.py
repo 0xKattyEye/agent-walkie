@@ -329,6 +329,15 @@ class SetupTests(unittest.TestCase):
             row = db.execute("SELECT doc, updated_at FROM documents WHERE key='appctx:rules'").fetchone()
         self.assertEqual(row, ("null", 1))
 
+    def test_rollback_preserves_metadata_added_to_new_rules_row(self):
+        result = self.apply()
+        rules = self.docs()["appctx:rules"]
+        rules["preferences"] = {"layout": "compact"}
+        self.write("appctx:rules", rules)
+        setup.rollback(self.env, self.project, result["transaction"])
+        self.assertEqual(self.docs()["appctx:rules"],
+                         {"version": 1, "groups": [], "preferences": {"layout": "compact"}})
+
     def test_rollback_removes_originally_absent_rules_row(self):
         result = self.apply()
         setup.rollback(self.env, self.project, result["transaction"])

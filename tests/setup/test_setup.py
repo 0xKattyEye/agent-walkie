@@ -584,6 +584,19 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(report["physical_acceptance"], "not_observed_by_setup")
         self.assertEqual(report["dictionary_activation"], "deferred")
 
+    def test_doctor_reports_invalid_voxt_settings_and_still_checks_skills(self):
+        self.apply()
+        settings = self.docs()["settings:app"]
+        for key, value in (("features", ["transcribe"]), ("appEnhancement", True)):
+            with self.subTest(key=key):
+                self.write("settings:app", {**settings, key: value})
+                report = setup.doctor(self.env, self.project)
+                self.assertEqual(report["issues"], [f"{key} must be an object."])
+                checks = report["configuration_checks"]
+                self.assertFalse(checks["schema"])
+                self.assertFalse(checks["fn_long_configured"])
+                self.assertTrue(checks["owned_skills_intact"])
+
     def test_doctor_detects_later_scene_priority_and_disabled_enhancement(self):
         self.apply()
         docs = self.docs()

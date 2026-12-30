@@ -484,6 +484,12 @@ def inspect_environment(env, snap=None):
     transcribe = transcribe if isinstance(transcribe, dict) else {}
     audio = settings.get("audio")
     audio = audio if isinstance(audio, dict) else {}
+    def selection(key):
+        value = transcribe.get(key, "")
+        if not isinstance(value, str):
+            return None
+        return value or "automatic"
+
     models = read_json(ROOT / "assets/profiles.json")["models"]
     hub = env.home / "Library/Application Support/SGLang Omni/models"
     candidates = []
@@ -497,8 +503,8 @@ def inspect_environment(env, snap=None):
     return {"version": VERSION, "hardware": snap["hardware"], "apps": relevant,
             "cli": {client: shutil.which(client) for client in CLIENTS},
             "voxt_running": snap["running"], "issues": snap["issues"],
-            "selected_asr": transcribe.get("asr") or "automatic",
-            "selected_text_model": transcribe.get("llm") or "automatic",
+            "selected_asr": selection("asr"),
+            "selected_text_model": selection("llm"),
             "configured_audio_device_count": len(audio.get("devices", [])) if isinstance(audio.get("devices", []), list) else None,
             "microphones": microphones(),
             "microphone_capture": "physical_check_required", "permissions": "user_check_required",

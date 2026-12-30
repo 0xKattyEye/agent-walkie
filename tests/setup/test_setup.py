@@ -570,6 +570,21 @@ class SetupTests(unittest.TestCase):
         self.assertTrue(all((p.stat().st_mode & 0o777) == 0o600 for p in backup.iterdir()))
         self.assertEqual(backup.stat().st_mode & 0o777, 0o700)
 
+    def test_inspect_omits_invalid_model_objects(self):
+        feature = self.settings["features"]["transcribe"]
+        feature.update(asr={"detail": "private-fixture"}, llm=["private-fixture"])
+        self.write("settings:app", self.settings)
+        report = setup.inspect_environment(self.env)
+        self.assertTrue(report["issues"])
+        self.assertNotIn("private-fixture", json.dumps(report))
+        self.assertIsNone(report["selected_asr"])
+        self.assertIsNone(report["selected_text_model"])
+        feature.update(asr="asr.fast", llm="")
+        self.write("settings:app", self.settings)
+        report = setup.inspect_environment(self.env)
+        self.assertEqual(report["selected_asr"], "asr.fast")
+        self.assertEqual(report["selected_text_model"], "automatic")
+
     def test_plan_does_not_export_other_documents_or_secret_fixture(self):
         result = setup.canonical(self.plan())
         self.assertNotIn("fixture-secret", result)

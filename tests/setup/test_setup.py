@@ -218,6 +218,7 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(len(blockers), 2, blockers)
         for agent, path in paths.items():
             self.assertTrue(any(f"[{agent}]" in issue and str(path) in issue for issue in blockers), blockers)
+            self.assertEqual(path.read_text(), "existing user skill")
 
     def test_native_client_collision_refuses_the_entire_plan(self):
         collision = self.project / ".claude/skills/walkie-voice-task/SKILL.md"

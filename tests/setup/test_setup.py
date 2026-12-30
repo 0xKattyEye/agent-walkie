@@ -453,6 +453,19 @@ class SetupTests(unittest.TestCase):
         with self.assertRaisesRegex(setup.SetupError, "symlink"):
             self.plan()
 
+    def test_bundle_change_after_plan_recheck_stops_install(self):
+        plan = self.plan()
+        original = setup.bundle_files()
+        changed = dict(original)
+        changed[plan["files"][-1]["source"]] = b"updated after review"
+        with patch.object(setup, "bundle_files", side_effect=[original, changed]), \
+                patch.object(setup, "write_payload") as write:
+            with self.assertRaisesRegex(setup.SetupError, "bundle changed"):
+                self.apply(plan)
+            write.assert_not_called()
+        self.assertEqual(self.docs(), {"settings:app": self.settings, "appctx:rules": None})
+        self.assertIsNone(self.env.owner(self.project)["transaction"])
+
     def test_write_failure_restores_configuration_and_prior_files(self):
         original = setup.write_payload
         calls = []

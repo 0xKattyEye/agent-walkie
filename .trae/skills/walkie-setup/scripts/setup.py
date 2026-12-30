@@ -879,6 +879,8 @@ def apply_plan(env, supplied, approval):
                     apply_change(docs, change, change["after"])
                 write_docs(db, docs, {c["key"] for c in plan["changes"]})
             sources = bundle_files()
+            if any(digest(sources[item["source"]]) != item["after_hash"] for item in record["files"]):
+                raise SetupError("Skill bundle changed during setup. Review a new plan.")
             for item in record["files"]:
                 path = safe_path(item["path"])
                 now = file_hash(path)

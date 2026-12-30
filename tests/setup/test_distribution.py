@@ -41,6 +41,22 @@ class DistributionTests(unittest.TestCase):
             self.assertIn("wordmark-light.svg", text)
         self.assertIn("scripts/voxt_install.py", " ".join(files))
 
+    def test_manifest_requires_a_nonempty_map_and_typed_records(self):
+        import hashlib
+        import json
+
+        record = {"bytes": True, "sha256": hashlib.sha256(b"x").hexdigest()}
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "fixture.zip"
+            for files in ({}, [], {"file": None}, {"file": record}):
+                with self.subTest(files=files):
+                    with zipfile.ZipFile(path, "w") as archive:
+                        archive.writestr("manifest.json", json.dumps({"files": files}))
+                        if files:
+                            archive.writestr("file", b"x")
+                    with self.assertRaises(ValueError):
+                        package.verify(path)
+
     def test_corrupted_archive_is_rejected_by_manifest_verification(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "corrupt.zip"

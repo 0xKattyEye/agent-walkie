@@ -40,11 +40,18 @@ def verify(path):
         names = archive.namelist()
         if len(names) != len(set(names)):
             raise ValueError("Duplicate archive names.")
+        if "manifest.json" not in names:
+            raise ValueError("Missing archive manifest.")
         manifest = json.loads(archive.read("manifest.json"))
-        expected = manifest["files"]
+        expected = manifest.get("files") if isinstance(manifest, dict) else None
+        if not isinstance(expected, dict) or not expected:
+            raise ValueError("Expected a nonempty file map in the archive manifest.")
         if set(names) != set(expected) | {"manifest.json"}:
             raise ValueError("Archive names do not match the manifest.")
         for name, record in expected.items():
+            if (not isinstance(record, dict) or type(record.get("bytes")) is not int
+                    or record["bytes"] < 0 or not isinstance(record.get("sha256"), str)):
+                raise ValueError("Invalid archive file record.")
             relative = Path(name)
             if relative.is_absolute() or ".." in relative.parts:
                 raise ValueError("Unsafe archive member.")

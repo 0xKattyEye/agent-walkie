@@ -177,6 +177,13 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(self.plan(agents=["gemini", "opencode", "kimi", "claude", "codex"])["files"], [])
         self.assertEqual(self.env.owner(self.project)["transaction"], result["transaction"])
 
+    def test_skills_only_follow_up_excludes_voxt_acceptance(self):
+        pending = self.plan(skills_only=True, agents=["claude"])["pending"]
+        self.assertTrue(any("Native skill discovery" in item for item in pending))
+        for topic in ("Physical Fn", "Voxt model installation", "dictionary activation"):
+            self.assertNotIn(topic, " ".join(pending))
+            self.assertIn(topic, " ".join(self.plan()["pending"]))
+
     def test_skills_only_works_without_voxt_and_preserves_client_configuration(self):
         self.db_path.unlink()
         protected = {}

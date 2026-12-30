@@ -129,7 +129,7 @@ def file_identity(path):
 
 
 def atomic_write(path, data, mode=0o600, expected_hash=UNCHECKED, before_replace=None,
-                 expected_identity=UNCHECKED):
+                 expected_identity=UNCHECKED, *, create_only=False):
     safe_path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=".walkie-", dir=path.parent)
@@ -147,7 +147,13 @@ def atomic_write(path, data, mode=0o600, expected_hash=UNCHECKED, before_replace
             raise SetupError("A skill changed before replacement; refusing overwrite.")
         if expected_identity is not UNCHECKED and file_identity(path) != expected_identity:
             raise SetupError("An owned skill was replaced during recovery; refusing overwrite.")
-        os.replace(tmp, path)
+        if create_only:
+            try:
+                os.link(tmp, path)
+            except FileExistsError as exc:
+                raise SetupError("Plan output already exists. Choose a new filename.") from exc
+        else:
+            os.replace(tmp, path)
     finally:
         if os.path.exists(tmp):
             os.unlink(tmp)
@@ -1075,7 +1081,8 @@ def main(argv=None):
                                       args.skill_scope, args.agent, args.skills_only)
             result = make_plan(env, inputs)
             if args.output:
-                save_json(safe_path(args.output), result)
+                data = (json.dumps(result, indent=2, ensure_ascii=False) + "\n").encode()
+                atomic_write(safe_path(args.output), data, create_only=True)
         elif args.command == "apply":
             result = apply_plan(env, read_json(safe_path(args.plan)), args.approve)
         elif args.command == "rollback":

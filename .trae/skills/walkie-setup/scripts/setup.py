@@ -533,6 +533,11 @@ def apply_change(docs, change, state):
         rules["groups"] = groups
 
 
+def remove_empty_rules(docs, record):
+    if record["rules_were_absent"] and docs["appctx:rules"] == {"version": 1, "groups": []}:
+        docs["appctx:rules"] = None
+
+
 def current_change(docs, change):
     return field(docs[change["key"]], change["path"]) if change["kind"] == "field" else group_state(docs)
 
@@ -920,8 +925,7 @@ def apply_plan(env, supplied, approval):
                             apply_change(current, change, change["before"])
                         elif current_change(current, change) != change["before"]:
                             raise SetupError("A Voxt field diverged during failure recovery.")
-                    if record["rules_were_absent"] and not (current["appctx:rules"] or {}).get("groups"):
-                        current["appctx:rules"] = None
+                    remove_empty_rules(current, record)
                     write_docs(db, current, {c["key"] for c in record["changes"]})
                     db.commit()
                 save_json(env.active_path(project), owner)
@@ -975,8 +979,7 @@ def rollback(env, project, identity):
                     if current_change(docs, change) not in states:
                         raise SetupError("A Voxt field changed during rollback.")
                     apply_change(docs, change, change["before"])
-                if record["rules_were_absent"] and not (docs["appctx:rules"] or {}).get("groups"):
-                    docs["appctx:rules"] = None
+                remove_empty_rules(docs, record)
                 write_docs(db, docs, {c["key"] for c in record["changes"]})
             # Database preparation may take time; recheck before restoring any file.
             check_rollback_files(record, recovery)

@@ -29,6 +29,28 @@ class DistributionTests(unittest.TestCase):
                 with self.subTest(page=name, link=link):
                     self.assertIn(relative, files)
 
+    def test_packaging_preserves_inputs_and_their_aliases(self):
+        from io import StringIO
+        from unittest.mock import patch
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "README.md"
+            source.write_bytes(b"original")
+            alias = root / "alias.zip"
+            alias.hardlink_to(source)
+            link = root / "link.zip"
+            link.symlink_to(source)
+            with patch.object(package, "ROOT", root), patch.object(package, "payload", side_effect=lambda: {
+                    "README.md": source.read_bytes()}):
+                for output in (source, alias, link):
+                    with self.subTest(output=output), patch("sys.argv", ["package_setup.py", str(output)]), \
+                            patch("sys.stderr", new_callable=StringIO):
+                        with self.assertRaises(SystemExit) as error:
+                            package.main()
+                        self.assertEqual(error.exception.code, 2)
+                        self.assertEqual(source.read_bytes(), b"original")
+
     def test_language_entries_and_pinned_release_are_consistent(self):
         files = package.payload()
         for name in ("README.md", "README.zh-CN.md", "README.ja.md"):

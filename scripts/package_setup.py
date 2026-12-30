@@ -69,6 +69,9 @@ def main():
     args = parser.parse_args()
     if not args.verify_only:
         files = payload()
+        if args.output.is_symlink() or (args.output.exists() and any(
+                args.output.samefile(ROOT / name) for name in files)):
+            parser.error("Choose an archive output separate from the bundle inputs and symlinks.")
         manifest = {"version": "0.4.0-preview.1", "scope": "public_preview_setup_only",
                     "files": {name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
                               for name, data in sorted(files.items())}}

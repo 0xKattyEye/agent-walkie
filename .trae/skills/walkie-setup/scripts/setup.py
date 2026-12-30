@@ -21,6 +21,7 @@ import tempfile
 import time
 import unicodedata
 import uuid
+from xml.parsers.expat import ExpatError
 
 VERSION = "0.4.0-preview.1"
 RECEIPT_VERSION = 2
@@ -177,9 +178,11 @@ def voxt_running():
 def app_info(path):
     try:
         info = plistlib.loads((path / "Contents/Info.plist").read_bytes())
-    except (OSError, ValueError, plistlib.InvalidFileException):
+    except (OSError, ValueError, plistlib.InvalidFileException, ExpatError):
         return None
-    if not isinstance(info, dict):
+    if not isinstance(info, dict) or not isinstance(info.get("CFBundleIdentifier"), str):
+        return None
+    if not info["CFBundleIdentifier"].strip():
         return None
     return {"path": str(path), "bundle_id": info.get("CFBundleIdentifier"),
             "name": info.get("CFBundleName"), "version": info.get("CFBundleShortVersionString")}

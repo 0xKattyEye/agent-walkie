@@ -559,6 +559,16 @@ class SetupTests(unittest.TestCase):
         with self.assertRaises(setup.SetupError):
             self.plan(presets=["privacy-first"], mode="smart")
 
+    def test_discovery_skips_malformed_app_metadata(self):
+        app = self.home / "Applications/Broken.app"
+        contents = app / "Contents"
+        contents.mkdir(parents=True)
+        for data in (b"<plist><dict>", plistlib.dumps({"CFBundleIdentifier": ["broken"]})):
+            with self.subTest(data=data):
+                (contents / "Info.plist").write_bytes(data)
+                self.assertIsNone(setup.app_info(app))
+        self.assertEqual(setup.app_info(self.home / "Applications/Codex.app")["bundle_id"], setup.CODEX)
+
     def test_no_cli_focus_adapter_or_automatic_submission_claim(self):
         apps = {setup.VOXT: setup.app_info(self.home / "Applications/Voxt.app")}
         with patch.object(setup, "discover_apps", return_value=apps):

@@ -777,9 +777,9 @@ def make_plan(env, inputs):
             owned = owner.get("files", {}).get(str(destination))
             expected = digest(content)
             if owned is not None and current != owned:
-                blockers.append(f"An owned skill was changed or removed: {destination.name}.")
+                blockers.append(f"[{agent}] An owned skill was changed or removed: {destination}")
             elif current is not None and current != expected and owned is None:
-                blockers.append(f"An unowned skill file already exists: {destination.name}.")
+                blockers.append(f"[{agent}] An unowned skill file already exists: {destination}")
             if current != expected:
                 files_by_path.setdefault(str(destination), {
                     "path": str(destination), "source": relative, "agent": agent,

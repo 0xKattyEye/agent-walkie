@@ -161,7 +161,7 @@ def run_readonly(args):
     try:
         result = subprocess.run(args, capture_output=True, text=True, timeout=10)
         return result.stdout if result.returncode == 0 else None
-    except (OSError, subprocess.TimeoutExpired):
+    except (OSError, subprocess.TimeoutExpired, UnicodeDecodeError):
         return None
 
 

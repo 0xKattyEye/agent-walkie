@@ -26,7 +26,7 @@ legacy Walkie server or install the legacy project's Python dependencies.
    Models UI. Use it for the recommended ASR and optional text model; never claim
    a request to open the page proves a download or working speech recognition.
 4. Run `plan --project ABSOLUTE_PROJECT --language mixed --processing auto
-   --mode basic --output ABSOLUTE_PLAN_JSON`. Offer `--preset lightweight` or
+   --mode basic --output ABSOLUTE_NEW_PLAN_JSON`. Offer `--preset lightweight` or
    `--preset privacy-first` only when useful. Read the returned changes and
    unresolved items. Add repeated `--agent` options for the user's clients:
    `codex`, `claude`, `kimi`, `opencode`, `gemini`. Use `--skills-only` when only
@@ -37,11 +37,13 @@ legacy Walkie server or install the legacy project's Python dependencies.
    providers, model files and account configuration. Never enable global
    enhancement to make a coding profile work. Do not globally import the bundled
    coding dictionary. Its scoped activation is pending upstream support.
-6. Show the concrete plan. Obtain approval for its changes if not already
-   authorized. For Voxt changes, ask the user to quit Voxt normally and regenerate
-   the plan after it exits. Never kill Voxt or change system privacy permissions.
-   Apply with `apply --plan ABSOLUTE_PLAN_JSON --approve PLAN_ID`. A skills-only
-   plan needs no Voxt exit because it contains no Voxt configuration writes.
+6. For Voxt changes, ask the user to quit Voxt normally. Regenerate the plan
+   with the same options and an unused `--output` path. Existing plans are
+   protected from overwrite. Never kill Voxt or change system privacy permissions.
+   For `--skills-only`, keep the original plan and leave Voxt alone.
+   Show the final plan and obtain approval for any changes outside the existing
+   authorization. Use the path and ID from that same reviewed plan with
+   `apply --plan REVIEWED_PLAN_PATH --approve REVIEWED_PLAN_ID`.
 7. Run `doctor` with the same project. Follow [acceptance](references/acceptance.md)
    with the user. Report configuration applied, native skill discovery, model
    readiness and physical acceptance separately. Never label pending work done.

@@ -91,6 +91,19 @@ class InstallerTests(unittest.TestCase):
             with self.assertRaises(install.InstallError):
                 install.apply(value, value["id"])
 
+    def test_interrupted_response_cleans_up_staging_directory(self):
+        from http.client import IncompleteRead
+
+        value = install.plan(self.destination)
+        with patch.object(install.platform, "system", return_value="Darwin"), \
+                patch.object(install.urllib.request, "urlopen") as open_url:
+            response = open_url.return_value.__enter__.return_value
+            response.geturl.return_value = install.RELEASE["url"]
+            response.read.side_effect = [b"first chunk", IncompleteRead(b"partial")]
+            with self.assertRaisesRegex(install.InstallError, "interrupted"):
+                install.apply(value, value["id"])
+        self.assertEqual(list(self.destination.parent.iterdir()), [])
+
     def test_non_macos_cannot_install(self):
         value = install.plan(self.destination)
         with patch.object(install.platform, "system", return_value="Linux"), self.assertRaises(install.InstallError):

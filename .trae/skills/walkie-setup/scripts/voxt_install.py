@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import ctypes
 import hashlib
+import http.client
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -120,7 +121,10 @@ def download(path):
             raise InstallError("Official download redirected away from HTTPS.")
         count = 0
         while True:
-            chunk = response.read(1024 * 1024)
+            try:
+                chunk = response.read(1024 * 1024)
+            except http.client.IncompleteRead as exc:
+                raise InstallError("Official download was interrupted. Retry the installation.") from exc
             if not chunk:
                 break
             count += len(chunk)

@@ -723,12 +723,13 @@ def make_plan(env, inputs):
             pending.append("Verify local ASR runtime and microphone capture in Voxt.")
         elif inputs["processing"] == "cloud":
             blockers.append("Cloud ASR setup is pending a verified Voxt provider/configuration adapter.")
-    pending.extend(["Voxt model installation/runtime validation; use the official Speech models page.",
-                    "Scoped coding dictionary activation; bundled CSV is not globally imported.",
-                    "Physical Fn, correct focused input, non-coding isolation and user-submitted task acceptance.",
-                    "Native skill discovery in each selected installed client."])
     if inputs["skills_only"]:
         pending.append("Only native skills are configured; Voxt shortcuts, models and scenes are unchanged.")
+    else:
+        pending.extend(["Voxt model installation/runtime validation; use the official Speech models page.",
+                        "Scoped coding dictionary activation; bundled CSV is not globally imported.",
+                        "Physical Fn, correct focused input, non-coding isolation and user-submitted task acceptance."])
+    pending.append("Native skill discovery in each selected installed client.")
     files_by_path = {}
     for agent in inputs["agents"]:
         target = skill_target(env, project, inputs["skill_scope"], agent)

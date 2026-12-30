@@ -382,6 +382,14 @@ class SetupTests(unittest.TestCase):
         setup.rollback(self.env, self.project, result["transaction"])
         self.assertFalse(self.docs()["settings:app"]["appEnhancement"]["enabled"])
 
+    def test_fn_chords_with_spaces_block_setup_without_rewriting(self):
+        for chord in ("Control + Fn", " fN +Shift", "Fn "):
+            with self.subTest(chord=chord):
+                self.settings["features"]["translate"]["hotkeys"] = [{"keys": chord}]
+                self.write("settings:app", self.settings)
+                self.assertTrue(any("Fn bindings" in issue for issue in self.plan()["blockers"]))
+                self.assertEqual(self.docs()["settings:app"], self.settings)
+
     def test_fn_conflicts_are_not_overwritten(self):
         self.settings["features"]["translate"]["hotkeys"] = [{"keys": "Fn", "trigger": "tap"}]
         self.write("settings:app", self.settings)

@@ -707,7 +707,7 @@ def make_plan(env, inputs):
                 if not isinstance(binding, dict) or not isinstance(binding.get("keys"), str):
                     blockers.append("A feature shortcut has an unsupported structure.")
                     continue
-                if "fn" in binding["keys"].lower().split("+"):
+                if any(key.strip().lower() == "fn" for key in binding["keys"].split("+")):
                     is_existing_target = (feature_id == "transcribe" and
                                           binding["keys"] == "Fn" and binding.get("trigger", "tap") == "long")
                     if not is_existing_target:

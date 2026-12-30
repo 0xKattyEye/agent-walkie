@@ -327,6 +327,14 @@ class SetupTests(unittest.TestCase):
         setup.rollback(self.env, self.project, result["transaction"])
         self.assertEqual(self.docs(), {"settings:app": self.settings, "appctx:rules": None})
 
+    def test_undecodable_process_list_cannot_authorize_writes(self):
+        error = UnicodeDecodeError("utf-8", bytes([255]), 0, 1, "invalid byte")
+        self.patches[0].stop()
+        with patch.object(setup.subprocess, "run", side_effect=error):
+            self.assertIsNone(setup.voxt_running())
+            with self.assertRaisesRegex(setup.SetupError, "running state"):
+                setup.require_stopped()
+
     def test_running_or_unknown_process_state_refuses_write(self):
         for value in [True, None]:
             with self.subTest(value=value), patch.object(setup, "voxt_running", return_value=value):

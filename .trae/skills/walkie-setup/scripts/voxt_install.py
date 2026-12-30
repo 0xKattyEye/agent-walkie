@@ -18,6 +18,7 @@ import tempfile
 import time
 import urllib.request
 import zipfile
+from xml.parsers.expat import ExpatError
 
 RELEASE = {
     "version": "2.1.4",
@@ -49,7 +50,7 @@ def metadata(path):
         return {"bundle_id": info.get("CFBundleIdentifier"),
                 "version": info.get("CFBundleShortVersionString"),
                 "executable": info.get("CFBundleExecutable")}
-    except (OSError, ValueError, AttributeError):
+    except (OSError, ValueError, AttributeError, plistlib.InvalidFileException, ExpatError):
         return None
 
 

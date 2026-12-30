@@ -168,6 +168,8 @@ def apply(value, approved, archive=None):
             source = absolute(archive)
             if not source.is_file():
                 raise InstallError("Cached official archive is not a regular file.")
+            if source.stat().st_size != RELEASE["bytes"]:
+                raise InstallError("Cached archive size does not match the pinned release.")
             shutil.copyfile(source, package)
         else:
             download(package)

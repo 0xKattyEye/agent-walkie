@@ -164,12 +164,18 @@ directories are deduplicated. If no dedicated Codex app is present, use
 Native skill installation does not establish terminal session recognition.
 CLI clients use Voxt's normal dictation path.
 
-Review blockers and pending items. Before Voxt configuration writes, quit Voxt
-normally and regenerate the plan. Then apply the new plan ID:
+Review blockers and pending items. Each `plan --output` needs an unused path.
+
+- For Voxt changes, quit Voxt normally. Repeat the plan command with the same
+  options and a fresh path such as `--output /absolute/path/setup-plan-2.json`.
+- For `--skills-only`, keep Voxt running if you like. Use the original
+  `/absolute/path/setup-plan.json` in the apply command below.
+
+Review the final plan. Use its exact path and ID together when applying it.
 
 ```bash
 python3 .trae/skills/walkie-setup/scripts/setup.py apply \
-  --plan /absolute/path/setup-plan.json --approve REVIEWED_PLAN_ID
+  --plan /absolute/path/setup-plan-2.json --approve REVIEWED_PLAN_ID
 python3 .trae/skills/walkie-setup/scripts/setup.py doctor --project /absolute/project
 python3 .trae/skills/walkie-setup/scripts/setup.py rollback \
   --project /absolute/project --transaction TRANSACTION_ID

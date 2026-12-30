@@ -150,12 +150,18 @@ python3 .trae/skills/walkie-setup/scripts/setup.py plan \
 このモードは Voxt がなくても動き、Voxt の設定を書き換えません。
 [クライアントの配置先と呼び出し方](../.trae/skills/walkie-setup/references/clients.md) を参照してください。
 
-計画の阻害要因と未完了項目を確認します。Voxt の設定を書き込む前に通常の操作で終了し、
-計画を作り直して新しい ID を適用します。
+計画の阻害要因と未完了項目を確認します。`plan --output` には毎回未使用のパスを指定します。
+
+- Voxt の設定を変更する場合は、通常の手順で Voxt を終了します。出力先だけを
+  `--output /absolute/path/setup-plan-2.json` などの新しいパスに変更して計画を作り直します。
+- `--skills-only` の場合は Voxt を終了する必要はありません。下のコマンドの
+  `--plan` には元の計画のパス `/absolute/path/setup-plan.json` を指定します。
+
+最終的な計画を確認し、そのファイルのパスと対応する ID を使って適用します。
 
 ```bash
 python3 .trae/skills/walkie-setup/scripts/setup.py apply \
-  --plan /absolute/path/setup-plan.json --approve REVIEWED_PLAN_ID
+  --plan /absolute/path/setup-plan-2.json --approve REVIEWED_PLAN_ID
 python3 .trae/skills/walkie-setup/scripts/setup.py doctor --project /absolute/project
 python3 .trae/skills/walkie-setup/scripts/setup.py rollback \
   --project /absolute/project --transaction TRANSACTION_ID

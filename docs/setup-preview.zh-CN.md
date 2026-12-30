@@ -138,12 +138,18 @@ python3 .trae/skills/walkie-setup/scripts/setup.py plan \
 没有独立 Codex 应用，或只需要 Skills 时，加 `--skills-only`。
 此模式无需 Voxt，也不修改 Voxt 配置。目录与调用方式见 [客户端说明](../.trae/skills/walkie-setup/references/clients.md)。
 
-检查计划中的阻塞和待办。写入 Voxt 配置前，正常退出 Voxt 并重新生成计划，
-使用新的计划编号执行：
+检查计划中的阻塞和待办。每次运行 `plan --output` 都要选择尚不存在的文件路径。
+
+- 如果要修改 Voxt 配置，先正常退出 Voxt。用相同选项重新生成计划，把输出路径改为
+  `--output /absolute/path/setup-plan-2.json` 等新路径。
+- 如果使用 `--skills-only`，无需退出 Voxt。把下面命令的 `--plan` 改为原计划路径
+  `/absolute/path/setup-plan.json` 即可。
+
+核对最终计划，执行时使用该文件的路径及其对应的计划编号。
 
 ```bash
 python3 .trae/skills/walkie-setup/scripts/setup.py apply \
-  --plan /absolute/path/setup-plan.json --approve REVIEWED_PLAN_ID
+  --plan /absolute/path/setup-plan-2.json --approve REVIEWED_PLAN_ID
 python3 .trae/skills/walkie-setup/scripts/setup.py doctor --project /absolute/project
 python3 .trae/skills/walkie-setup/scripts/setup.py rollback \
   --project /absolute/project --transaction TRANSACTION_ID

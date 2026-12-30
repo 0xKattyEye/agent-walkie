@@ -1012,7 +1012,7 @@ def doctor(env, project):
     for path, expected in owner.get("files", {}).items():
         file = safe_path(path)
         checks[path] = file.is_file() and digest(file.read_bytes()) == expected
-    settings = snap["docs"]["settings:app"] or {}
+    settings = {} if snap["issues"] else snap["docs"]["settings:app"]
     transcribe = (settings.get("features") or {}).get("transcribe") or {}
     scene = group_state(snap["docs"]) if not snap["issues"] else {"exists": False}
     active = scene.get("value", {})

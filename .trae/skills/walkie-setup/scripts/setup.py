@@ -673,8 +673,9 @@ def make_plan(env, inputs):
     changes = []
     profiles = read_json(ROOT / "assets/profiles.json")
     profile = profiles["languages"][inputs["language"]]
-    recommendation = "asr.fast" if ("lightweight" in inputs["presets"] or
-        (snap["hardware"]["memory_gib"] is not None and snap["hardware"]["memory_gib"] < 16)) else "asr.accurate"
+    memory = snap["hardware"]["memory_gib"]
+    small_memory = memory is not None and memory < profiles["recommendation"]["small_memory_gib"]
+    recommendation = "asr.fast" if "lightweight" in inputs["presets"] or small_memory else "asr.accurate"
     selected = "automatic"
     if not snap["issues"] and not inputs["skills_only"]:
         settings = docs["settings:app"]

@@ -610,6 +610,17 @@ class SetupTests(unittest.TestCase):
         group = next(c for c in plan["changes"] if c["kind"] == "group")
         self.assertEqual(group["after"]["value"]["transcribeCleanup"], "on")
 
+    def test_asr_recommendation_uses_profile_memory_boundary(self):
+        profiles = setup.read_json(setup.ROOT / "assets/profiles.json")
+        profiles["recommendation"]["small_memory_gib"] = 24
+        with patch.object(setup, "read_json", return_value=profiles):
+            for memory, expected in ((23, "asr.fast"), (24, "asr.accurate"), (None, "asr.accurate")):
+                hardware = {"system": "Darwin", "memory_gib": memory}
+                with self.subTest(memory=memory), patch.object(setup, "hardware", return_value=hardware):
+                    self.assertEqual(self.plan()["models"]["asr"]["recommendation"], profiles["models"][expected])
+            light = self.plan(presets=["lightweight"])
+            self.assertEqual(light["models"]["asr"]["recommendation"], profiles["models"]["asr.fast"])
+
     def test_composable_presets_do_not_change_global_dictionary_or_models(self):
         self.settings["features"]["transcribe"]["asr"] = "asr.accurate"
         self.write("settings:app", self.settings)

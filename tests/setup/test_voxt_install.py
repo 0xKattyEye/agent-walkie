@@ -64,6 +64,16 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(result["status"], "existing_app_preserved")
         self.assertEqual(install.metadata(self.destination)["version"], "1.9")
 
+    def test_damaged_existing_app_is_preserved(self):
+        plist = self.destination / "Contents/Info.plist"
+        plist.parent.mkdir(parents=True)
+        for data in (b"<plist><dict>", b"invalid plist"):
+            with self.subTest(data=data):
+                plist.write_bytes(data)
+                with self.assertRaisesRegex(install.InstallError, "refusing replacement"):
+                    install.plan(self.destination)
+                self.assertEqual(plist.read_bytes(), data)
+
     def test_destination_collision_and_symlinks_are_rejected(self):
         self.destination.mkdir(parents=True)
         with self.assertRaises(install.InstallError):

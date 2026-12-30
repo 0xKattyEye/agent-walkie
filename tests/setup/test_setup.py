@@ -205,6 +205,20 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(result["status"], "native_skills_applied_discovery_pending")
         self.assertIn("Only native skills", " ".join(result["pending"]))
 
+    def test_same_named_skill_conflicts_identify_each_client_and_path(self):
+        paths = {
+            "claude": self.project / ".claude/skills/walkie-voice-task/SKILL.md",
+            "opencode": self.project / ".opencode/skills/walkie-voice-task/SKILL.md",
+        }
+        for path in paths.values():
+            path.parent.mkdir(parents=True)
+            path.write_text("existing user skill")
+
+        blockers = self.plan(agents=list(paths), skills_only=True)["blockers"]
+        self.assertEqual(len(blockers), 2, blockers)
+        for agent, path in paths.items():
+            self.assertTrue(any(f"[{agent}]" in issue and str(path) in issue for issue in blockers), blockers)
+
     def test_native_client_collision_refuses_the_entire_plan(self):
         collision = self.project / ".claude/skills/walkie-voice-task/SKILL.md"
         collision.parent.mkdir(parents=True)

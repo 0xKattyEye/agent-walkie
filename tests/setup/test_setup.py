@@ -409,6 +409,15 @@ class SetupTests(unittest.TestCase):
                 self.assertTrue(self.plan()["blockers"])
         self.write("settings:app", self.settings)
 
+    def test_non_finite_configuration_numbers_block_setup(self):
+        for token in ("NaN", "Infinity", "-Infinity", "1e999"):
+            with self.subTest(token=token):
+                data = json.dumps(self.settings)[:-1] + ', "extra": ' + token + '}'
+                with sqlite3.connect(self.db_path) as db:
+                    db.execute("UPDATE documents SET doc=? WHERE key='settings:app'", (data,))
+                self.assertTrue(any("Non-finite" in issue for issue in self.plan()["blockers"]))
+        self.assertEqual(setup.parse_json("[1.5, 2, 1e3]"), [1.5, 2, 1000.0])
+
     def test_duplicate_json_keys_are_rejected(self):
         with sqlite3.connect(self.db_path) as db:
             db.execute("UPDATE documents SET doc=? WHERE key='settings:app'", ('{"version":6,"version":7}',))

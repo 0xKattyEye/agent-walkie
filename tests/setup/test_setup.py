@@ -609,6 +609,18 @@ class SetupTests(unittest.TestCase):
         self.write("settings:app", docs["settings:app"])
         self.assertFalse(setup.doctor(self.env, self.project)["configuration_checks"]["coding_binding_effective"])
 
+    def test_rollback_rejects_mismatched_receipt_id(self):
+        result = self.apply()
+        journal = Path(result["journal"])
+        receipt = setup.read_json(journal)
+        receipt["id"] = "0" * 32
+        setup.save_json(journal, receipt)
+        before = self.docs()
+        with self.assertRaisesRegex(setup.SetupError, "transaction ID"):
+            setup.rollback(self.env, self.project, result["transaction"])
+        self.assertEqual(self.docs(), before)
+        self.assertEqual(self.env.owner(self.project)["transaction"], result["transaction"])
+
     def test_only_latest_active_transaction_can_be_rolled_back(self):
         first = self.apply()
         self.apply(self.plan(language="english"))

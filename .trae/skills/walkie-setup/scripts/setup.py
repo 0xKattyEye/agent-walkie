@@ -946,7 +946,9 @@ def rollback(env, project, identity):
         journal = safe_path(env.active_path(project).parent / ("transaction-" + identity + ".json"))
         if not journal.is_file():
             raise SetupError("Transaction receipt was not found.")
-        record = read_json(journal)
+        record = object_value(read_json(journal), "Transaction receipt")
+        if record.get("id") != identity:
+            raise SetupError("Receipt does not match the requested transaction ID.")
         if record["project"] != str(project):
             raise SetupError("Receipt belongs to another project.")
         validate_record(env, project, record)

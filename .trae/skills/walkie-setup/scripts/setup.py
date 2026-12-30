@@ -275,6 +275,9 @@ def read_docs(db):
     for key in KEYS:
         row = db.execute("SELECT doc FROM documents WHERE key=?", (key,)).fetchone()
         result[key] = parse_json(row[0]) if row else None
+        # Rollback relies on None meaning that setup created the row.
+        if row is not None and result[key] is None:
+            raise SetupError(f"Voxt document {key} must be an object, got JSON null.")
     if isinstance(db, SnapshotConnection):
         db.check_snapshot()
     return result
@@ -884,6 +887,8 @@ def apply_plan(env, supplied, approval):
                     apply_change(docs, change, change["after"])
                 write_docs(db, docs, {c["key"] for c in plan["changes"]})
             sources = bundle_files()
+            if any(digest(sources[item["source"]]) != item["after_hash"] for item in record["files"]):
+                raise SetupError("Skill bundle changed during setup. Review a new plan.")
             for item in record["files"]:
                 path = safe_path(item["path"])
                 now = file_hash(path)

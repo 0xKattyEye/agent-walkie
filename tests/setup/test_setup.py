@@ -1,5 +1,6 @@
 """Configuration and failure tests use a private temporary home, never real Voxt."""
 import copy
+from contextlib import closing
 import importlib.util
 import json
 from pathlib import Path
@@ -310,6 +311,17 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(after["appctx:rules"]["groups"], [self.rule()])
         self.assertFalse((self.project / ".agents/skills/walkie-setup/SKILL.md").exists())
 
+    def test_null_rules_document_is_not_an_absent_row(self):
+        with closing(sqlite3.connect(self.db_path)) as db, db:
+            db.execute("INSERT INTO documents VALUES ('appctx:rules', 'null', 1)")
+        plan = self.plan()
+        self.assertTrue(any("appctx:rules" in issue for issue in plan["blockers"]))
+        with self.assertRaises(setup.SetupError):
+            self.apply(plan)
+        with closing(sqlite3.connect(self.db_path)) as db:
+            row = db.execute("SELECT doc, updated_at FROM documents WHERE key='appctx:rules'").fetchone()
+        self.assertEqual(row, ("null", 1))
+
     def test_rollback_preserves_metadata_added_to_new_rules_row(self):
         result = self.apply()
         rules = self.docs()["appctx:rules"]
@@ -461,6 +473,19 @@ class SetupTests(unittest.TestCase):
         path.symlink_to(self.root / "outside")
         with self.assertRaisesRegex(setup.SetupError, "symlink"):
             self.plan()
+
+    def test_bundle_change_after_plan_recheck_stops_install(self):
+        plan = self.plan()
+        original = setup.bundle_files()
+        changed = dict(original)
+        changed[plan["files"][-1]["source"]] = b"updated after review"
+        with patch.object(setup, "bundle_files", side_effect=[original, changed]), \
+                patch.object(setup, "write_payload") as write:
+            with self.assertRaisesRegex(setup.SetupError, "bundle changed"):
+                self.apply(plan)
+            write.assert_not_called()
+        self.assertEqual(self.docs(), {"settings:app": self.settings, "appctx:rules": None})
+        self.assertIsNone(self.env.owner(self.project)["transaction"])
 
     def test_write_failure_restores_configuration_and_prior_files(self):
         original = setup.write_payload

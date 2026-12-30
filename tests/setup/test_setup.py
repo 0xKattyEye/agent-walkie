@@ -367,6 +367,20 @@ class SetupTests(unittest.TestCase):
         with self.assertRaisesRegex(setup.SetupError, "stale"):
             self.apply(plan)
 
+    def test_plan_cli_will_not_replace_existing_output(self):
+        from io import StringIO
+
+        output = self.root / "plan.json"
+        args = ["--home", str(self.home), "plan", "--project", str(self.project), "--output", str(output)]
+        with patch("sys.stdout", new_callable=StringIO), patch("sys.stderr", new_callable=StringIO) as error:
+            self.assertEqual(setup.main(args), 0)
+            self.assertEqual(setup.read_json(output)["id"], self.plan()["id"])
+            self.assertEqual(output.stat().st_mode & 0o777, 0o600)
+            output.write_text("preserve this file")
+            self.assertEqual(setup.main(args), 2)
+            self.assertIn("already exists", error.getvalue())
+        self.assertEqual(output.read_text(), "preserve this file")
+
     def test_plan_tampering_and_wrong_approval_are_rejected(self):
         plan = self.plan()
         with self.assertRaises(setup.SetupError):

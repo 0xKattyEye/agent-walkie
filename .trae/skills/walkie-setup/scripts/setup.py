@@ -8,6 +8,7 @@ import contextlib
 import copy
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -68,9 +69,17 @@ def unique_object(pairs):
     return out
 
 
+def finite_number(text):
+    number = float(text)
+    if not math.isfinite(number):
+        raise SetupError("Non-finite number in JSON configuration.")
+    return number
+
+
 def parse_json(data):
     try:
-        return json.loads(data, object_pairs_hook=unique_object)
+        return json.loads(data, object_pairs_hook=unique_object, parse_float=finite_number,
+                          parse_constant=finite_number)
     except (ValueError, TypeError) as exc:
         raise SetupError("Invalid JSON configuration.") from exc
 

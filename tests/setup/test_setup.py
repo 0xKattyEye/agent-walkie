@@ -1,5 +1,6 @@
 """Configuration and failure tests use a private temporary home, never real Voxt."""
 import copy
+from contextlib import closing
 import importlib.util
 import json
 from pathlib import Path
@@ -309,6 +310,17 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(after["settings:app"], expected)
         self.assertEqual(after["appctx:rules"]["groups"], [self.rule()])
         self.assertFalse((self.project / ".agents/skills/walkie-setup/SKILL.md").exists())
+
+    def test_null_rules_document_is_not_an_absent_row(self):
+        with closing(sqlite3.connect(self.db_path)) as db, db:
+            db.execute("INSERT INTO documents VALUES ('appctx:rules', 'null', 1)")
+        plan = self.plan()
+        self.assertTrue(any("appctx:rules" in issue for issue in plan["blockers"]))
+        with self.assertRaises(setup.SetupError):
+            self.apply(plan)
+        with closing(sqlite3.connect(self.db_path)) as db:
+            row = db.execute("SELECT doc, updated_at FROM documents WHERE key='appctx:rules'").fetchone()
+        self.assertEqual(row, ("null", 1))
 
     def test_rollback_removes_originally_absent_rules_row(self):
         result = self.apply()

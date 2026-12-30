@@ -106,6 +106,16 @@ class InstallerTests(unittest.TestCase):
         with patch.object(install.platform, "system", return_value="Linux"), self.assertRaises(install.InstallError):
             install.apply(value, value["id"])
 
+    def test_wrong_size_cache_is_rejected_before_copy(self):
+        self.archive.write_bytes(b"wrong size")
+        value = install.plan(self.destination)
+        with patch.object(install.platform, "system", return_value="Darwin"), \
+                patch.object(install.shutil, "copyfile") as copyfile:
+            with self.assertRaisesRegex(install.InstallError, "size"):
+                install.apply(value, value["id"], self.archive)
+            copyfile.assert_not_called()
+        self.assertEqual(list(self.destination.parent.iterdir()), [])
+
     def test_failed_verification_leaves_no_destination_or_staging_app(self):
         value = install.plan(self.destination)
         with patch.object(install.platform, "system", return_value="Darwin"), \

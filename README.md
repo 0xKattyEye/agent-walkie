@@ -48,7 +48,7 @@ and Handy. A Windows Walkie installer is future work.
 | **Basic trial on one Mac** | Fn release, draft insertion, and cancellation were retested in Codex with Voxt's “Return finishes a recording” switch off. |
 | **Pending** | First-time setup on another Mac, a human Smart-mode trial, automatic model deployment, per-recording dictionaries, and terminal session matching. |
 
-[Public release checks](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1) · [Physical checklist](.trae/skills/walkie-setup/references/acceptance.md) · [Voxt integration notes](docs/voxt-setup-gaps.md)
+[Public release checks](https://github.com/0xKattyEye/agent-walkie/releases/tag/v0.4.0-preview.1) · [Physical checklist](.trae/skills/walkie-setup/references/acceptance.md) · [Voxt integration notes](docs/voxt-setup-gaps.md)
 
 ## Docs and contributions
 

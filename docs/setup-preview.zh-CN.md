@@ -19,7 +19,7 @@ Apple 芯片 Mac · macOS 15+ · Python 3.10+ · Codex 桌面版
 
 ```text
 请为我已有的 Codex 桌面版配置 Agent Walkie。
-在新的本地目录克隆 https://github.com/Gavin-Meng/agent-walkie 的 v0.4.0-preview.1 标签，读取 .trae/skills/walkie-setup/SKILL.md。
+在新的本地目录克隆 https://github.com/0xKattyEye/agent-walkie 的 v0.4.0-preview.1 标签，读取 .trae/skills/walkie-setup/SKILL.md。
 先检查 Apple 芯片 Mac、macOS 15+、Python 3.10+ 和 Codex 桌面版。
 先请我选择一个现有项目作为试用目录。
 用 --skill-scope project --agent codex --language mixed --processing local --mode basic。
@@ -54,7 +54,7 @@ Apple 芯片 Mac · macOS 15+ · Python 3.10+ · Codex 桌面版
 
 ```text
 请为我已有的 Codex 桌面版配置 Agent Walkie。
-在新的本地目录克隆 https://github.com/Gavin-Meng/agent-walkie 的 v0.4.0-preview.1 标签，读取 .trae/skills/walkie-setup/SKILL.md。
+在新的本地目录克隆 https://github.com/0xKattyEye/agent-walkie 的 v0.4.0-preview.1 标签，读取 .trae/skills/walkie-setup/SKILL.md。
 先检查 Apple 芯片 Mac、macOS 15+、Python 3.10+ 和 Codex 桌面版。
 先请我选择一个现有项目作为试用目录。
 用 --skill-scope project --agent codex --language mixed --processing local --mode smart。
@@ -187,7 +187,7 @@ python3 .trae/skills/walkie-setup/scripts/setup.py rollback \
 
 ## 检查分发包
 
-[手动下载 v0.4.0-preview.1 和校验文件](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1)
+[手动下载 v0.4.0-preview.1 和校验文件](https://github.com/0xKattyEye/agent-walkie/releases/tag/v0.4.0-preview.1)
 
 ```bash
 python3 -m unittest discover -s tests/setup -v

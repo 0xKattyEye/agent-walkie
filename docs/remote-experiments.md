@@ -12,7 +12,7 @@
 
 ~~~bash
 mkdir -p "$HOME/src"
-git clone https://github.com/Gavin-Meng/agent-walkie.git "$HOME/src/agent-walkie"
+git clone https://github.com/0xKattyEye/agent-walkie.git "$HOME/src/agent-walkie"
 python3 --version
 tmux -V
 ~~~

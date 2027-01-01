@@ -48,7 +48,7 @@ Windows 用 Walkie の導入は今後の開発項目です。
 | **1 台の Mac での基本モード試用** | Voxt の “Return finishes a recording” をオフにした状態で、Codex の Fn 解放、下書き入力、キャンセルを再確認しました。 |
 | **今後の確認** | 別の Mac での初回導入、スマートモードの実機試用、モデルの自動導入、録音ごとの辞書、ターミナルセッションの識別。 |
 
-[公開版の検証結果](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1) · [実機検証手順](.trae/skills/walkie-setup/references/acceptance.md) · [Voxt 連携の課題](docs/voxt-setup-gaps.md)
+[公開版の検証結果](https://github.com/0xKattyEye/agent-walkie/releases/tag/v0.4.0-preview.1) · [実機検証手順](.trae/skills/walkie-setup/references/acceptance.md) · [Voxt 連携の課題](docs/voxt-setup-gaps.md)
 
 ## ドキュメントと貢献
 

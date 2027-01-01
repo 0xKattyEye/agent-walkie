@@ -20,7 +20,7 @@ Apple シリコン Mac · macOS 15 以上 · Python 3.10 以上 · Codex デス�
 
 ```text
 既存の Codex デスクトップ版に Agent Walkie を設定してください。
-https://github.com/Gavin-Meng/agent-walkie の v0.4.0-preview.1 タグを新しいローカルディレクトリにクローンし、.trae/skills/walkie-setup/SKILL.md を読んでください。
+https://github.com/0xKattyEye/agent-walkie の v0.4.0-preview.1 タグを新しいローカルディレクトリにクローンし、.trae/skills/walkie-setup/SKILL.md を読んでください。
 Apple シリコン Mac、macOS 15 以上、Python 3.10 以上、Codex デスクトップ版を確認してください。
 試用する既存のプロジェクトは私に選ばせてください。
 --skill-scope project --agent codex --language mixed --processing local --mode basic を使ってください。
@@ -57,7 +57,7 @@ Voxt で文章モデルを選択済みで、下書きを整えたい場合に選
 
 ```text
 既存の Codex デスクトップ版に Agent Walkie を設定してください。
-https://github.com/Gavin-Meng/agent-walkie の v0.4.0-preview.1 タグを新しいローカルディレクトリにクローンし、.trae/skills/walkie-setup/SKILL.md を読んでください。
+https://github.com/0xKattyEye/agent-walkie の v0.4.0-preview.1 タグを新しいローカルディレクトリにクローンし、.trae/skills/walkie-setup/SKILL.md を読んでください。
 Apple シリコン Mac、macOS 15 以上、Python 3.10 以上、Codex デスクトップ版を確認してください。
 試用する既存のプロジェクトは私に選ばせてください。
 --skill-scope project --agent codex --language mixed --processing local --mode smart を使ってください。
@@ -202,7 +202,7 @@ Cursor、VS Code、Warp、DeepSeek と一般のターミナルは自動場面設
 
 ## 配布物を検証する
 
-[v0.4.0-preview.1 とチェックサムをダウンロード](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1)
+[v0.4.0-preview.1 とチェックサムをダウンロード](https://github.com/0xKattyEye/agent-walkie/releases/tag/v0.4.0-preview.1)
 
 ```bash
 python3 -m unittest discover -s tests/setup -v

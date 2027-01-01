@@ -26,7 +26,7 @@ Python 3.13 的机器。可直接克隆公开源码。向 GitHub 写入时使用
 ~~~bash
 brew install python@3.13
 
-git clone --branch main https://github.com/Gavin-Meng/agent-walkie.git
+git clone --branch main https://github.com/0xKattyEye/agent-walkie.git
 cd agent-walkie
 git fetch --tags
 git rev-parse HEAD

@@ -42,7 +42,7 @@ Codex 场景的自动按键设置为空。草稿留在输入框，发送由用�
 | **真人基础试用** | 在一台 Mac 上关闭 Voxt 的「按回车结束录音」后，使用 Codex 完成 Fn 松开、草稿和取消的对照复测。 |
 | **待验收或接入** | 朋友的首次安装、智能版真人验证、模型自动部署、按录音切换词典和终端会话识别仍在后续范围。 |
 
-[公开版测试记录](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1) · [真人验收清单](.trae/skills/walkie-setup/references/acceptance.md) · [Voxt 接入进度](docs/voxt-setup-gaps.md)
+[公开版测试记录](https://github.com/0xKattyEye/agent-walkie/releases/tag/v0.4.0-preview.1) · [真人验收清单](.trae/skills/walkie-setup/references/acceptance.md) · [Voxt 接入进度](docs/voxt-setup-gaps.md)
 
 ## 文档与贡献
 

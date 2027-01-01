@@ -20,7 +20,7 @@ desktop. Both use `v0.4.0-preview.1`.
 
 ```text
 Set up Agent Walkie for my existing Codex desktop app. Clone
-https://github.com/Gavin-Meng/agent-walkie at tag v0.4.0-preview.1 into a new local directory
+https://github.com/0xKattyEye/agent-walkie at tag v0.4.0-preview.1 into a new local directory
 and read .trae/skills/walkie-setup/SKILL.md. Check for an Apple silicon Mac, macOS 15+, Python
 3.10+, and Codex desktop. Ask me to choose an existing project for the trial. Use --skill-scope
 project --agent codex --language mixed --processing local --mode basic. Show the installation,
@@ -58,7 +58,7 @@ Choose Smart if you have selected a text model in Voxt and want it to clean up y
 
 ```text
 Set up Agent Walkie for my existing Codex desktop app. Clone
-https://github.com/Gavin-Meng/agent-walkie at tag v0.4.0-preview.1 into a new local directory
+https://github.com/0xKattyEye/agent-walkie at tag v0.4.0-preview.1 into a new local directory
 and read .trae/skills/walkie-setup/SKILL.md. Check for an Apple silicon Mac, macOS 15+, Python
 3.10+, and Codex desktop. Ask me to choose an existing project for the trial. Use --skill-scope
 project --agent codex --language mixed --processing local --mode smart. Show the installation,
@@ -220,7 +220,7 @@ not establish human acceptance or measured end-to-end latency.
 
 ## Verify the distribution
 
-[Download v0.4.0-preview.1 and its checksum file](https://github.com/Gavin-Meng/agent-walkie/releases/tag/v0.4.0-preview.1)
+[Download v0.4.0-preview.1 and its checksum file](https://github.com/0xKattyEye/agent-walkie/releases/tag/v0.4.0-preview.1)
 
 ```bash
 python3 -m unittest discover -s tests/setup -v

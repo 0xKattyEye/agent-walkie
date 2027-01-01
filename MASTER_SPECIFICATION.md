@@ -38,7 +38,7 @@ your intent, and control your agents without changing your existing development 
 
 MacBook Pro 是当前唯一主要产品研发、部署和验收环境，承担语音后端和客户端适配、
 ASR 与 Optimizer、Skills、Hooks、Harness、UI、Logo、中英日国际化、本地测试
-和产品发布。GitHub 项目所有者为 Gavin-Meng。已有 Claude Scholar 开源实践可
+和产品发布。GitHub 项目所有者为 0xKattyEye。已有 Claude Scholar 开源实践可
 作为工作流参考。
 
 Linux 集群按需承担大规模 ASR 与 Optimizer 评测、DSPy GEPA 或 MIPROv2
